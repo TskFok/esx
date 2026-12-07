@@ -67,10 +67,15 @@ describe("pnpm 安全 override", () => {
     expect(lockfile).not.toMatch(/^ {2}nanoid@[456]\./m);
   });
 
-  it("react-router 锁定在 7.18.2 补丁", () => {
+  it("react-router 至少为 7.18.5 且保持在 7.x", () => {
     const entry = findOverride(overrides, "react-router@");
-    expect(entry?.[1]).toBe(">=7.18.2 <8");
-    expect(lockfile).toMatch(/^ {2}react-router@7\.18\.2:/m);
+    expect(entry?.[1]).toBe(">=7.18.5 <8");
+    const versions = [...lockfile.matchAll(/^ {2}react-router@(\d+)\.(\d+)\.(\d+):/gm)];
+    expect(versions.length).toBeGreaterThan(0);
+    for (const [, major, minor, patch] of versions) {
+      expect(Number(major)).toBe(7);
+      expect(Number(minor) > 18 || (Number(minor) === 18 && Number(patch) >= 5)).toBe(true);
+    }
     expect(lockfile).not.toMatch(/^ {2}react-router@[89]\./m);
   });
 
