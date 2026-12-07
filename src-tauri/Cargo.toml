@@ -1,6 +1,6 @@
 [package]
 name = "esx"
-version = "1.4.5"
+version = "1.4.6"
 description = "Elasticsearch Dev Tools desktop app built with Tauri"
 authors = ["ushopal"]
 edition = "2021"
